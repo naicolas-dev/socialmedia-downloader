@@ -1,3 +1,52 @@
 <resources>
     <string name="app_name">Social Media Downloader</string>
+
+    <!-- Main screen -->
+    <string name="button_processing">Processando...</string>
+    <string name="button_download">Baixar</string>
+    <string name="developed_by">"Desenvolvido por "</string>
+
+    <!-- Video link input -->
+    <string name="label_video_link">Link do vídeo</string>
+    <string name="hint_video_link">Cole o link do vídeo aqui</string>
+    <string name="cd_paste_link">Colar link</string>
+    <string name="action_paste">Colar</string>
+    <string name="cd_clear_input">Limpar campo de entrada</string>
+
+    <!-- Result card -->
+    <string name="result_untitled">Sem título</string>
+    <string name="result_no_watermark">Sem marca d\'água</string>
+    <string name="cd_save_video_mp4">Salvar Vídeo MP4</string>
+    <string name="action_save_video">Salvar Vídeo</string>
+    <string name="cd_save_audio_mp3">Salvar Áudio MP3</string>
+    <string name="action_save_audio_mp3">Salvar Áudio (MP3)</string>
+
+    <!-- Errors and messages -->
+    <string name="error_empty_url">Por favor, cole um link válido.</string>
+    <string name="error_video_not_found">Vídeo não encontrado.</string>
+    <string name="error_instagram_extract">Não foi possível extrair a mídia do Instagram (Verifique sua API Key ou o formato do link).</string>
+    <string name="error_twitter_fetch">Erro ao buscar vídeo do Twitter.</string>
+    <string name="error_twitter_media_not_found">Mídia não encontrada no link do Twitter fornecido.</string>
+    <string name="error_unsupported_platform">Plataforma não suportada (Use TikTok, Instagram ou X/Twitter).</string>
+    <string name="error_connection">Erro de conexão: %1$s</string>
+    <string name="error_generic">Erro: %1$s</string>
+    <string name="error_invalid_url">URL inválida</string>
+    <string name="error_okhttp_download">Falha no download via OkHttp</string>
+    <string name="error_download">Erro no download: %1$s</string>
+    <string name="toast_media_link_not_found">Link de mídia não encontrado no texto compartilhado.</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Downloads (Instagram e Twitter)</string>
+    <string name="notification_channel_description">Notificações para downloads de mídia via OkHttp</string>
+    <string name="notification_downloading_title">Baixando Mídia</string>
+    <string name="notification_starting_download">Iniciando download...</string>
+    <string name="notification_download_error_title">Erro no Download</string>
+    <string name="notification_alt_server_failed">Falha ao baixar mídia via servidor alternativo.</string>
+    <string name="notification_save_file_failed">Falha ao salvar o arquivo: %1$s</string>
+    <string name="notification_download_complete_title">Download Concluído!</string>
+    <string name="download_complete">Download concluído: %1$s</string>
+    <string name="download_video_started_notification">Download do Vídeo MP4 iniciado...</string>
+    <string name="download_audio_started_notification">Download do Áudio MP3 iniciado...</string>
+    <string name="download_video_started">Download de vídeo iniciado...</string>
+    <string name="download_audio_started">Download de áudio iniciado...</string>
 </resources>

@@ -1,0 +1,50 @@
+<resources>
+    <!-- Main screen -->
+    <string name="button_processing">Processing...</string>
+    <string name="button_download">Download</string>
+    <string name="developed_by">"Developed by "</string>
+
+    <!-- Video link input -->
+    <string name="label_video_link">Video link</string>
+    <string name="hint_video_link">Paste the video link here</string>
+    <string name="cd_paste_link">Paste link</string>
+    <string name="action_paste">Paste</string>
+    <string name="cd_clear_input">Clear input field</string>
+
+    <!-- Result card -->
+    <string name="result_untitled">Untitled</string>
+    <string name="result_no_watermark">No watermark</string>
+    <string name="cd_save_video_mp4">Save Video MP4</string>
+    <string name="action_save_video">Save Video</string>
+    <string name="cd_save_audio_mp3">Save Audio MP3</string>
+    <string name="action_save_audio_mp3">Save Audio (MP3)</string>
+
+    <!-- Errors and messages -->
+    <string name="error_empty_url">Please paste a valid link.</string>
+    <string name="error_video_not_found">Video not found.</string>
+    <string name="error_instagram_extract">Could not extract Instagram media (check your API key or link format).</string>
+    <string name="error_twitter_fetch">Error fetching Twitter video.</string>
+    <string name="error_twitter_media_not_found">No media found at the provided Twitter link.</string>
+    <string name="error_unsupported_platform">Unsupported platform (use TikTok, Instagram, or X/Twitter).</string>
+    <string name="error_connection">Connection error: %1$s</string>
+    <string name="error_generic">Error: %1$s</string>
+    <string name="error_invalid_url">Invalid URL</string>
+    <string name="error_okhttp_download">OkHttp download failed</string>
+    <string name="error_download">Download error: %1$s</string>
+    <string name="toast_media_link_not_found">No media link found in the shared text.</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Downloads (Instagram and Twitter)</string>
+    <string name="notification_channel_description">Notifications for media downloads via OkHttp</string>
+    <string name="notification_downloading_title">Downloading Media</string>
+    <string name="notification_starting_download">Starting download...</string>
+    <string name="notification_download_error_title">Download Error</string>
+    <string name="notification_alt_server_failed">Failed to download media via alternate server.</string>
+    <string name="notification_save_file_failed">Failed to save file: %1$s</string>
+    <string name="notification_download_complete_title">Download Complete!</string>
+    <string name="download_complete">Download complete: %1$s</string>
+    <string name="download_video_started_notification">MP4 video download started...</string>
+    <string name="download_audio_started_notification">MP3 audio download started...</string>
+    <string name="download_video_started">Downloading video started...</string>
+    <string name="download_audio_started">Downloading audio started...</string>
+</resources>

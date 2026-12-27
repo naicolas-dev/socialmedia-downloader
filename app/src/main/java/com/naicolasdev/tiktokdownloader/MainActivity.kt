@@ -4,6 +4,7 @@ import androidx.compose.ui.res.painterResource
 import com.naicolasdev.tiktokdownloader.R
 
 import android.app.DownloadManager
+import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -22,6 +23,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
@@ -59,13 +61,14 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.naicolasdev.tiktokdownloader.ui.components.AmbientGlowBackground
@@ -162,7 +165,10 @@ sealed class UiState {
     data class Error(val message: String) : UiState()
 }
 
-class MainViewModel : ViewModel() {
+class MainViewModel(application: Application) : AndroidViewModel(application) {
+    private fun getString(@StringRes resId: Int, vararg args: Any): String =
+        getApplication<Application>().getString(resId, *args)
+
     private val _uiState = MutableStateFlow<UiState>(UiState.Idle)
     val uiState: StateFlow<UiState> = _uiState.asStateFlow()
 
@@ -185,7 +191,7 @@ class MainViewModel : ViewModel() {
     fun fetchVideoInfo() {
         val url = _urlInput.value.trim()
         if (url.isEmpty()) {
-            _uiState.value = UiState.Error("Por favor, cole um link válido.")
+            _uiState.value = UiState.Error(getString(R.string.error_empty_url))
             return
         }
 
@@ -206,7 +212,7 @@ class MainViewModel : ViewModel() {
                         )
                         _uiState.value = UiState.Success(media)
                     } else {
-                        _uiState.value = UiState.Error(response.msg.ifEmpty { "Vídeo não encontrado." })
+                        _uiState.value = UiState.Error(response.msg.ifEmpty { getString(R.string.error_video_not_found) })
                     }
                 } else if (url.contains("instagram.com")) {
                     // Usar RapidAPI (EaseAPI) para Instagram
@@ -229,7 +235,7 @@ class MainViewModel : ViewModel() {
                         )
                         _uiState.value = UiState.Success(media)
                     } else {
-                        _uiState.value = UiState.Error("Não foi possível extrair a mídia do Instagram (Verifique sua API Key ou o formato do link).")
+                        _uiState.value = UiState.Error(getString(R.string.error_instagram_extract))
                     }
                 } else if (url.contains("twitter.com") || url.contains("x.com")) {
                     // Usar RapidAPI (Beatom) para Twitter (X)
@@ -244,7 +250,7 @@ class MainViewModel : ViewModel() {
 
                    // Se o status retornado indicar erro, lidamos com isso
                    if (response.status == "error") {
-                        _uiState.value = UiState.Error(response.message ?: "Erro ao buscar vídeo do Twitter.")
+                        _uiState.value = UiState.Error(response.message ?: getString(R.string.error_twitter_fetch))
                    } else if (!videoUrlExtracted.isNullOrBlank()) {
                         val media = SocialMediaData(
                             title = response.title ?: response.data?.title ?: "Twitter Video",
@@ -254,13 +260,13 @@ class MainViewModel : ViewModel() {
                         )
                         _uiState.value = UiState.Success(media)
                     } else {
-                        _uiState.value = UiState.Error("Mídia não encontrada no link do Twitter fornecido.")
+                        _uiState.value = UiState.Error(getString(R.string.error_twitter_media_not_found))
                     }
                 } else {
-                    _uiState.value = UiState.Error("Plataforma não suportada (Use TikTok, Instagram ou X/Twitter).")
+                    _uiState.value = UiState.Error(getString(R.string.error_unsupported_platform))
                 }
             } catch (e: Exception) {
-                _uiState.value = UiState.Error("Erro de conexão: ${e.localizedMessage}")
+                _uiState.value = UiState.Error(getString(R.string.error_connection, e.localizedMessage))
             }
         }
     }
@@ -362,7 +368,7 @@ class MainActivity : ComponentActivity() {
                 } else if (text != null) {
                     Toast.makeText(
                         this,
-                        "Link de mídia não encontrado no texto compartilhado.",
+                        R.string.toast_media_link_not_found,
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -379,8 +385,8 @@ class MainActivity : ComponentActivity() {
     }
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val name = "Downloads (Instagram e Twitter)"
-            val descriptionText = "Notificações para downloads de mídia via OkHttp"
+            val name = getString(R.string.notification_channel_name)
+            val descriptionText = getString(R.string.notification_channel_description)
             val importance = NotificationManager.IMPORTANCE_HIGH
             val channel = NotificationChannel("DOWNLOAD_CHANNEL", name, importance).apply {
                 description = descriptionText
@@ -479,7 +485,7 @@ fun MainScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 
                 com.naicolasdev.tiktokdownloader.ui.components.PrimaryButton(
-                    text = if (uiState is UiState.Loading) "Processando..." else "Baixar",
+                    text = if (uiState is UiState.Loading) stringResource(R.string.button_processing) else stringResource(R.string.button_download),
                     onClick = { viewModel.fetchVideoInfo() },
                     isLoading = uiState is UiState.Loading,
                     enabled = urlInput.trim().isNotEmpty()
@@ -545,7 +551,7 @@ fun MainScreen(
             horizontalArrangement = Arrangement.Center
         ) {
             Text(
-                text = "Desenvolvido por ",
+                text = stringResource(R.string.developed_by),
                 style = MaterialTheme.typography.labelSmall,
                 color = com.naicolasdev.tiktokdownloader.ui.theme.TextSecondary
             )
@@ -584,25 +590,26 @@ enum class MediaType {
  */
 fun downloadMedia(context: Context, url: String, title: String, mediaType: MediaType, onMessage: (String) -> Unit) {
     if (url.isEmpty()) {
-        onMessage("URL inválida")
+        onMessage(context.getString(R.string.error_invalid_url))
         return
     }
 
     try {
-        val (fileName, directory, mimeType, description) = when (mediaType) {
+        val (fileName, directory, mimeType, descriptionRes) = when (mediaType) {
             MediaType.VIDEO -> Quadruple(
                 "Video_Downloader_${System.currentTimeMillis()}.mp4",
                 Environment.DIRECTORY_MOVIES,
                 "video/mp4",
-                "Download do Vídeo MP4 iniciado..."
+                R.string.download_video_started_notification
             )
             MediaType.AUDIO -> Quadruple(
                 "Video_Downloader_${System.currentTimeMillis()}.mp3",
                 Environment.DIRECTORY_MUSIC,
                 "audio/mpeg",
-                "Download do Áudio MP3 iniciado..."
+                R.string.download_audio_started_notification
             )
         }
+        val description = context.getString(descriptionRes)
 
         if (url.contains("twimg.com") || url.contains("twitter.com") || url.contains("instagram") || url.contains("cdninstagram")) {
             onMessage(description)
@@ -623,10 +630,14 @@ fun downloadMedia(context: Context, url: String, title: String, mediaType: Media
         val downloadManager = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
         downloadManager.enqueue(request)
         
-        val mediaName = if (mediaType == MediaType.VIDEO) "vídeo" else "áudio"
-        onMessage("Download de $mediaName iniciado...")
+        val startedMessageRes = if (mediaType == MediaType.VIDEO) {
+            R.string.download_video_started
+        } else {
+            R.string.download_audio_started
+        }
+        onMessage(context.getString(startedMessageRes))
     } catch (e: Exception) {
-        onMessage("Erro: ${e.message}")
+        onMessage(context.getString(R.string.error_generic, e.message))
     }
 }
 
@@ -657,7 +668,7 @@ private fun showNotification(context: Context, title: String, content: String, i
  * Fallback download via OkHttp em uma corrotina global (ou lançada customizada).
  */
 fun downloadWithOkHttp(context: Context, url: String, fileName: String, mimeType: String, directory: String, onMessage: (String) -> Unit) {
-    showNotification(context, "Baixando Mídia", "Iniciando download...", isSticky = true)
+    showNotification(context, context.getString(R.string.notification_downloading_title), context.getString(R.string.notification_starting_download), isSticky = true)
 
     kotlinx.coroutines.GlobalScope.launch(Dispatchers.IO) {
         try {
@@ -675,10 +686,10 @@ fun downloadWithOkHttp(context: Context, url: String, fileName: String, mimeType
             if (!response.isSuccessful || response.body == null) {
                 val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                 notificationManager.cancel(999)
-                showNotification(context, "Erro no Download", "Falha ao baixar mídia via servidor alternativo.")
+                showNotification(context, context.getString(R.string.notification_download_error_title), context.getString(R.string.notification_alt_server_failed))
 
                 withContext(Dispatchers.Main) {
-                    onMessage("Falha no download via OkHttp")
+                    onMessage(context.getString(R.string.error_okhttp_download))
                 }
                 return@launch
             }
@@ -714,19 +725,19 @@ fun downloadWithOkHttp(context: Context, url: String, fileName: String, mimeType
 
                 val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                 notificationManager.cancel(999)
-                showNotification(context, "Download Concluído!", fileName)
+                showNotification(context, context.getString(R.string.notification_download_complete_title), fileName)
 
                 withContext(Dispatchers.Main) {
-                    onMessage("Download concluído: $fileName")
+                    onMessage(context.getString(R.string.download_complete, fileName))
                 }
             }
         } catch (e: Exception) {
             val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             notificationManager.cancel(999)
-            showNotification(context, "Erro no Download", "Falha ao salvar o arquivo: ${e.localizedMessage}")
+            showNotification(context, context.getString(R.string.notification_download_error_title), context.getString(R.string.notification_save_file_failed, e.localizedMessage))
 
             withContext(Dispatchers.Main) {
-                onMessage("Erro no download: ${e.localizedMessage}")
+                onMessage(context.getString(R.string.error_download, e.localizedMessage))
             }
         }
     }
