@@ -35,8 +35,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.naicolasdev.tiktokdownloader.R
 import com.naicolasdev.tiktokdownloader.ui.theme.*
 
 // ==================== PANEL ====================
@@ -124,7 +126,7 @@ fun HtmlInput(
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = "Link do vídeo",
+            text = stringResource(R.string.label_video_link),
             style = MaterialTheme.typography.bodyMedium.copy(
                 fontWeight = FontWeight.SemiBold,
                 color = TextSecondary
@@ -156,7 +158,7 @@ fun HtmlInput(
             ) {
                 if (value.isEmpty()) {
                     Text(
-                        text = "Cole o link do vídeo aqui",
+                        text = stringResource(R.string.hint_video_link),
                         style = MaterialTheme.typography.bodyLarge.copy(color = TextTertiary)
                     )
                 }
@@ -181,13 +183,13 @@ fun HtmlInput(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             imageVector = Icons.Default.ContentPaste,
-                            contentDescription = "Colar link",
+                            contentDescription = stringResource(R.string.cd_paste_link),
                             tint = AccentPrimary,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "Colar",
+                            text = stringResource(R.string.action_paste),
                             style = MaterialTheme.typography.labelLarge.copy(color = AccentPrimary)
                         )
                     }
@@ -199,7 +201,7 @@ fun HtmlInput(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Limpar campo de entrada",
+                        contentDescription = stringResource(R.string.cd_clear_input),
                         tint = TextTertiary
                     )
                 }

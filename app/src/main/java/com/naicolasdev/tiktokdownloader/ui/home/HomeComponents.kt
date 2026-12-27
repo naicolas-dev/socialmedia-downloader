@@ -32,12 +32,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.naicolasdev.tiktokdownloader.R
 import com.naicolasdev.tiktokdownloader.SocialMediaData
 import com.naicolasdev.tiktokdownloader.ui.components.GlassPanel
 import com.naicolasdev.tiktokdownloader.ui.theme.*
@@ -94,7 +96,7 @@ fun ResultCard(
                 // Title and Badges
                 Column {
                     Text(
-                        text = data.title ?: "Sem título",
+                        text = data.title ?: stringResource(R.string.result_untitled),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = TextPrimary,
                             fontWeight = FontWeight.Medium
@@ -126,7 +128,7 @@ fun ResultCard(
                         Spacer(modifier = Modifier.width(8.dp))
                         
                         Text(
-                            text = "Sem marca d'água",
+                            text = stringResource(R.string.result_no_watermark),
                             style = MaterialTheme.typography.labelSmall.copy(
                                 color = TextSecondary
                             )
@@ -151,12 +153,12 @@ fun ResultCard(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Default.Download,
-                                contentDescription = "Salvar Vídeo MP4",
+                                contentDescription = stringResource(R.string.cd_save_video_mp4),
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Salvar Vídeo",
+                                text = stringResource(R.string.action_save_video),
                                 style = MaterialTheme.typography.labelLarge.copy(
                                     color = OnAccentPrimary,
                                     fontSize = 14.sp
@@ -183,12 +185,12 @@ fun ResultCard(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
                                     imageVector = Icons.Default.MusicNote,
-                                    contentDescription = "Salvar Áudio MP3",
+                                    contentDescription = stringResource(R.string.cd_save_audio_mp3),
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "Salvar Áudio (MP3)",
+                                    text = stringResource(R.string.action_save_audio_mp3),
                                     style = MaterialTheme.typography.labelLarge.copy(
                                         fontSize = 14.sp
                                     )
